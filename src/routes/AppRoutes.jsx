@@ -124,6 +124,7 @@ import CopyCheckingDashboard from "../features/dashboards/pages/CopyCheckingDash
 import StudentResourceManagement from "../features/student-resources/StudentResourceManagement";
 import HRMSWorkspace from "../features/hrms/HRMSWorkspace";
 import Super100Students from "../features/super100/pages/Super100Students";
+import HS100SelectionEdit from "../features/super100/pages/HS100SelectionEdit";
 
 function AppRoutes() {
 
@@ -197,6 +198,8 @@ function AppRoutes() {
 
             <Route path="/super100/add" element={<PermissionGate permission="super100.create"><Super100Students initialTab="add" /></PermissionGate>} />
             <Route path="/super100/manage" element={<PermissionGate permission="super100.view"><Super100Students initialTab="manage" /></PermissionGate>} />
+            <Route path="/super100/selection" element={<PermissionGate permission="super100.selection.view"><Super100Students initialTab="selection" /></PermissionGate>} />
+            <Route path="/super100/selection/:id/edit" element={<PermissionGate permission="super100.selection.update"><HS100SelectionEdit /></PermissionGate>} />
 
             {/* =================================================
                 STUDENTS

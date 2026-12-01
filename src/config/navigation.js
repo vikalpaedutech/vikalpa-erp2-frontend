@@ -43,19 +43,26 @@ export const administrationItems = [
   // ============================================================
   // STUDENT MANAGEMENT
   // ============================================================
-  { label: "Student Dress", path: "/student-dress", permission: "student-dress.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc"] },
-  { label: "Student Distance", path: "/student-distance", permission: "student-distance.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc"] },
-  { label: "Student TA", path: "/student-ta", permission: "student-ta.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc"] },
+  { label: "Student Dress", path: "/student-dress", permission: "student-dress.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc"] },
+  { label: "Student Distance", path: "/student-distance", permission: "student-distance.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc"] },
+  { label: "Student TA", path: "/student-ta", permission: "student-ta.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc"] },
   { label: "Students", path: "/students", permission: "student.view", section: "STUDENT MANAGEMENT", group: "Students Administrations", roles: ["admin", "cm", "cc", "aci"] },
   { label: "Onboard Students", path: "/students/onboard", permission: "student.create", section: "STUDENT MANAGEMENT", group: "Students Administrations", roles: ["admin"] },
   { label: "Bulk Onboard Students", path: "/students/bulk-onboard", permission: "student.bulk.create", section: "STUDENT MANAGEMENT", group: "Students Administrations", roles: ["admin"] },
   { label: "Student SLC, Add, Transfer Request", path: "/student-requests", permission: "student.request.view", section: "STUDENT MANAGEMENT", group: "Students Administrations", roles: ["admin", "cm"] },
   { label: "Center Monitoring Management", path: "/center-monitoring-management", permission: "monitoring.manage", section: "STUDENT MANAGEMENT", group: "Center Monitoring Management", roles: ["admin"] },
   { label: "Center Monitoring", path: "/center-monitoring", permission: "monitoring.view", section: "STUDENT MANAGEMENT", group: "Center Monitoring Management", roles: ["cm", "cc", "aci", "admin"] },
-  { label: "Student Attendance", path: "/student-attendance", permission: "student-attendance.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc"] },
-  { label: "Copy Checking", path: "/copy-checking", permission: "copy-checking.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc", "aci"] },
-  { label: "Class Interaction", path: "/class-interaction", permission: "class-interaction.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc", "aci"] },
-  { label: "Upload Class PDF", path: "/center-wise-attendance", permission: "center-attendance.view", section: "STUDENT MANAGEMENT", group: "Student Management", roles: ["admin", "cm", "cc", "aci"] },
+  { label: "Student Attendance", path: "/student-attendance", permission: "student-attendance.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc"] },
+  { label: "Copy Checking", path: "/copy-checking", permission: "copy-checking.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc", "aci"] },
+  { label: "Class Interaction", path: "/class-interaction", permission: "class-interaction.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc", "aci"] },
+  { label: "Upload Class PDF", path: "/center-wise-attendance", permission: "center-attendance.view", section: "STUDENT MANAGEMENT", group: "Student Management",
+    roles: ["admin", "cm", "cc", "aci"] },
   { label: "User Attendance", path: "/admin/attendance/access-based", permission: "attendance.access.manage", section: "Attendance & Reports" },
   { label: "Exams/Marks Upload", path: "/exams", permission: "exam.view", section: "ACADEMIC MANAGEMENT", group: "Exam Management", roles: ["admin", "cc", "aci"] },
   { label: "Exam Management", path: "/exam-management", permission: "exam.manage", section: "ACADEMIC MANAGEMENT", group: "Exam Management", roles: ["admin"] },
@@ -75,6 +82,7 @@ export const administrationItems = [
 
   { label: "Add Students", path: "/super100/add", permission: "super100.create", section: "SUPER 100", group: "Super 100" },
   { label: "Manage Students", path: "/super100/manage", permission: "super100.view", section: "SUPER 100", group: "Super 100" },
+  { label: "HS100 Selection", path: "/super100/selection", permission: "super100.selection.view", section: "SUPER 100", group: "Super 100" },
 
   // ============================================================
   // FINANCE
@@ -124,6 +132,7 @@ export const SIDEBAR_SECTIONS = [
   "Dashboards",
   "User & Access",
   "Student Management",
+  "SUPER 100",
   "Region Management",
   "Finance",
   "HR Management",
