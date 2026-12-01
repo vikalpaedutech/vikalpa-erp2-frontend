@@ -1,6 +1,7 @@
 import { Permission } from "../models/permissions-management/permissions.models.js";
 
 const definitions = [
+  ["Calling Dashboard View","calling.dashboard.view","calling_dashboard","view"],
   ["All User Attendance","attendance.manage","attendance","manage"],
   ["User Attendance","attendance.access.manage","attendance","access_manage"],
   ["Leave Type Manage","leave.type.manage","leave_type","manage"],
@@ -42,6 +43,10 @@ const definitions = [
   ["Create & Manage Calling Type","calling-type.manage","calling_type","manage"],["Calling Detail Manage","calling-detail.manage","calling_detail","manage"],["Calls","calling.view","calling","view"],["Calling History View","calling.history.view","calling_history","view"],["Absentee Calling","calling.absentee.view","calling_absentee","view"],
   ["Gamification View","gamification.view","gamification","view"],["Gamification Manage","gamification.manage","gamification","manage"],["Gamification Role Manage","gamification.role.manage","gamification_role","manage"],["Gamification Participant Manage","gamification.participant.manage","gamification_participant","manage"],["Gamification Criteria Manage","gamification.criteria.manage","gamification_criteria","manage"],
   ["Mark Attendance","attendance.view","attendance","view"],["My Attendance & Report","attendance.report.view","attendance_report","view"],["Leave Dashboard View","leave.dashboard.view","leave_dashboard","view"],["Leave Apply","leave.apply","leave","apply"],["Leave My View","leave.my.view","leave_my","view"],["Leave Approval View","leave.approval.view","leave_approval","view"],
+  ["Super 100 View","super100.view","super100","view"],
+  ["Super 100 Create","super100.create","super100","create"],
+  ["Super 100 Update","super100.update","super100","update"],
+  ["Super 100 Deactivate","super100.delete","super100","delete"],
 ];
 
 const descriptions = {

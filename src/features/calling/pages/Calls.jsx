@@ -8,6 +8,8 @@ import {
     getCallingDetails,
     getCallLogs,
     createCallAttempt,
+    uploadCallingAttachment,
+    getCallingAttachmentUrl,
 } from "../services/calling.service";
 
 
@@ -98,6 +100,43 @@ const Calls = () => {
 
     const [attemptSuccess, setAttemptSuccess] =
         useState("");
+
+    const [attachmentBusy, setAttachmentBusy] = useState({});
+    const [attachmentError, setAttachmentError] = useState("");
+
+    const handleCallingAttachmentUpload = async (call, slot, file) => {
+        if (!file) return;
+        const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+        if (!allowedTypes.includes(file.type) || !/\.(pdf|jpe?g|png)$/i.test(file.name)) {
+            setAttachmentError("Only PDF, JPG, JPEG and PNG files are allowed.");
+            return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+            setAttachmentError("Attachment size must be 10 MB or smaller.");
+            return;
+        }
+        const key = `${call._id}-${slot}`;
+        try {
+            setAttachmentBusy((current) => ({ ...current, [key]: true }));
+            setAttachmentError("");
+            await uploadCallingAttachment(call._id, slot, file);
+            await loadCalls(selectedCallingType.callingTypeId, search);
+        } catch (error) {
+            setAttachmentError(error.response?.data?.message || "Attachment upload failed.");
+        } finally {
+            setAttachmentBusy((current) => ({ ...current, [key]: false }));
+        }
+    };
+
+    const handleOpenCallingAttachment = async (call, slot) => {
+        try {
+            const response = await getCallingAttachmentUrl(call._id, slot);
+            const url = response.data?.signedUrl;
+            if (url) window.open(url, "_blank", "noopener,noreferrer");
+        } catch (error) {
+            setAttachmentError(error.response?.data?.message || "Unable to open attachment.");
+        }
+    };
 
 
     // ============================================================
@@ -965,6 +1004,7 @@ requestAnimationFrame(() => {
                     {callsError}
                 </div>
             )}
+            {attachmentError && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{attachmentError}</div>}
 
 
             {/* ================================================== */}
@@ -1128,6 +1168,34 @@ if (
 
                                     </div>
 
+
+                                    {Array.isArray(call.keyAttachments) && call.keyAttachments.length > 0 && (
+                                        <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3">
+                                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-indigo-700">Required Attachments</p>
+                                            <div className="space-y-3">
+                                                {call.keyAttachments.filter((item) => item?.label).map((item) => {
+                                                    const busyKey = `${call._id}-${item.slot}`;
+                                                    return (
+                                                        <div key={item.slot} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                                            <div>
+                                                                <p className="text-sm font-medium text-gray-800">{item.label}</p>
+                                                                <p className="text-xs text-gray-500">{item.file?.fileName || "No file uploaded"}</p>
+                                                            </div>
+                                                            <div className="flex items-center gap-2">
+                                                                {item.file?.publicId && (
+                                                                    <button type="button" onClick={() => handleOpenCallingAttachment(call, item.slot)} className="rounded-md border border-indigo-200 bg-white px-3 py-1.5 text-xs font-medium text-indigo-700">Open</button>
+                                                                )}
+                                                                <label className="cursor-pointer rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white">
+                                                                    {attachmentBusy[busyKey] ? "Uploading..." : item.file?.publicId ? "Replace" : "Upload"}
+                                                                    <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="hidden" disabled={Boolean(attachmentBusy[busyKey])} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; handleCallingAttachmentUpload(call, item.slot, file); }} />
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    )}
 
                                     {/* -------------------------------- */}
                                     {/* LOCATION - retained for legacy/absentee records */}

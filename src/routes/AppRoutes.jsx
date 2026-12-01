@@ -14,6 +14,8 @@ import AppLayout from "../layouts/AppLayout";
 
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
+import CompleteEmployeeOnboarding from "../pages/auth/CompleteEmployeeOnboarding";
+import EmployeeOnboarding from "../features/hrms/pages/EmployeeOnboarding";
 import ChangePassword from "../pages/auth/ChangePassword";
 
 import Programs from "../pages/admin/Programs";
@@ -53,6 +55,7 @@ import BillPaymentStatus from "../features/finance/pages/BillPaymentStatus";
 
 import CallingTypes from "../features/calling/pages/CallingTypes";
 import CallingDetails from "../features/calling/pages/CallingDetails";
+import CallingDashboard from "../features/calling/pages/CallingDashboard";
 import Calls from "../features/calling/pages/Calls";
 import CallHistory from "../features/calling/pages/CallHistory";
 import AbsenteeCalling from "../features/calling/pages/AbsenteeCalling";
@@ -120,6 +123,7 @@ import ExamsMarksDashboard from "../features/dashboards/pages/ExamsMarksDashboar
 import CopyCheckingDashboard from "../features/dashboards/pages/CopyCheckingDashboard";
 import StudentResourceManagement from "../features/student-resources/StudentResourceManagement";
 import HRMSWorkspace from "../features/hrms/HRMSWorkspace";
+import Super100Students from "../features/super100/pages/Super100Students";
 
 function AppRoutes() {
 
@@ -146,6 +150,7 @@ function AppRoutes() {
           path="/forgot-password/:resetToken"
           element={<ResetPassword />}
         />
+        <Route path="/onboarding/:token" element={<CompleteEmployeeOnboarding />} />
 
 
         {/* =====================================================
@@ -165,6 +170,7 @@ function AppRoutes() {
             ================================================= */}
 
             <Route path="/hrms" element={<HRMSWorkspace />} />
+            <Route path="/admin/employee-onboarding" element={<EmployeeOnboarding />} />
             <Route path="/hrms/:module" element={<HRMSWorkspace />} />
 
             <Route
@@ -188,6 +194,9 @@ function AppRoutes() {
               element={<ChangePassword />}
             />
 
+
+            <Route path="/super100/add" element={<PermissionGate permission="super100.create"><Super100Students initialTab="add" /></PermissionGate>} />
+            <Route path="/super100/manage" element={<PermissionGate permission="super100.view"><Super100Students initialTab="manage" /></PermissionGate>} />
 
             {/* =================================================
                 STUDENTS
@@ -516,6 +525,11 @@ function AppRoutes() {
               element={
                 <CallingDetails />
               }
+            />
+
+            <Route
+              path="/calling/dashboard"
+              element={<PermissionGate permission="calling.dashboard.view"><CallingDashboard /></PermissionGate>}
             />
 
             <Route

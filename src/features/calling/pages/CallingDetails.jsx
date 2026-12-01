@@ -72,7 +72,7 @@ const downloadFailedCallingRows = (errors = []) => {
 };
 
 
-const CallingDetails = () => {
+const CallingDetails = ({ dashboardMode = false }) => {
     const [callingTypes, setCallingTypes] =
         useState([]);
 
@@ -81,6 +81,8 @@ const CallingDetails = () => {
 
     const [callingStatus, setCallingStatus] =
         useState("");
+
+    const [calledDistrict, setCalledDistrict] = useState("");
 
     const [search, setSearch] =
         useState("");
@@ -182,6 +184,7 @@ const CallingDetails = () => {
             filters.callingStatus =
                 callingStatus;
         }
+        if (calledDistrict.trim()) filters.calledDistrict = calledDistrict.trim();
 
         if (search.trim()) {
             filters.search =
@@ -206,6 +209,7 @@ const CallingDetails = () => {
         const hasAnyFilter = Boolean(
             selectedCallingType ||
             callingStatus ||
+            calledDistrict.trim() ||
             search.trim()
         );
 
@@ -233,6 +237,7 @@ const CallingDetails = () => {
     const handleReset = async () => {
         setSelectedCallingType("");
         setCallingStatus("");
+        setCalledDistrict("");
         setSearch("");
         setPage(1);
         setHasSearched(false);
@@ -520,10 +525,8 @@ const CallingDetails = () => {
                     selectedCallingType;
             }
 
-            if (callingStatus) {
-                filters.callingStatus =
-                    callingStatus;
-            }
+            if (callingStatus) filters.callingStatus = callingStatus;
+            if (calledDistrict.trim()) filters.calledDistrict = calledDistrict.trim();
 
             if (search.trim()) {
                 filters.search =
@@ -776,6 +779,8 @@ const CallingDetails = () => {
             </div>
 
 
+            {!dashboardMode && (
+            <>
             {/* Bulk Upload Section */}
 
             <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -926,6 +931,9 @@ const CallingDetails = () => {
             </div>
 
 
+            </>
+            )}
+
             {/* Filters */}
 
             <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-5">
@@ -936,6 +944,13 @@ const CallingDetails = () => {
                     }
                     className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
                 >
+
+                    {dashboardMode && (
+                        <div>
+                            <label className="mb-1 block text-sm font-medium text-gray-700">District</label>
+                            <input value={calledDistrict} onChange={(event) => setCalledDistrict(event.target.value)} placeholder="Search district" className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                        </div>
+                    )}
 
                     {/* Search */}
 

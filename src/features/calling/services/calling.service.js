@@ -297,3 +297,22 @@ export const createCallAttempt = async (
 
 
 
+
+
+export const uploadCallingAttachment = async (callingDetailsId, slot, file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await apiClient.post(
+        `/calling-management/calling-details/${callingDetailsId}/attachments/${slot}`,
+        formData,
+        { headers: { "Content-Type": undefined } }
+    );
+    return response.data;
+};
+
+export const getCallingAttachmentUrl = async (callingDetailsId, slot) => {
+    const response = await apiClient.get(
+        `/calling-management/calling-details/${callingDetailsId}/attachments/${slot}/url`
+    );
+    return response.data;
+};

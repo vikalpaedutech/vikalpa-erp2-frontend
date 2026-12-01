@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../../services/auth.service";
 import { useAuth } from "../../context/AuthContext";
 
 function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [formData, setFormData] = useState({
-    contact: "",
+    identifier: "",
     password: "",
   });
 
@@ -29,15 +30,19 @@ function Login() {
 
     setError("");
 
-    if (!formData.contact || !formData.password) {
-      setError("Contact number and password are required.");
+    if (!formData.identifier || !formData.password) {
+      setError("Email/contact number and password are required.");
       return;
     }
 
     try {
       setLoading(true);
+      const identifier = formData.identifier.trim();
+      const credentials = identifier.includes("@")
+        ? { email: identifier, password: formData.password }
+        : { contact: identifier, password: formData.password };
 
-     const response = await loginUser(formData);
+     const response = await loginUser(credentials);
 
 console.log("Login successful:", response);
 
@@ -74,6 +79,12 @@ navigate("/attendance");
           </p>
         </div>
 
+        {location.state?.message && (
+          <div className="mb-5 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-700">
+            {location.state.message}
+          </div>
+        )}
+
         {/* Error */}
         {error && (
           <div className="mb-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
@@ -87,15 +98,15 @@ navigate("/attendance");
           {/* Contact */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Contact Number
+              Email Address or Contact Number
             </label>
 
             <input
               type="text"
-              name="contact"
-              value={formData.contact}
+              name="identifier"
+              value={formData.identifier}
               onChange={handleChange}
-              placeholder="Enter your contact number"
+              placeholder="Enter your email or contact number"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg
                          focus:outline-none focus:ring-2 focus:ring-blue-500
                          focus:border-transparent"

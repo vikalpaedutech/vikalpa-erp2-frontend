@@ -73,6 +73,9 @@ export const administrationItems = [
   { label: "Biometric Attendance", path: "/admin/biometric/attendance", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
   { label: "Biometric User", path: "/admin/biometric/users", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
 
+  { label: "Add Students", path: "/super100/add", permission: "super100.create", section: "SUPER 100", group: "Super 100" },
+  { label: "Manage Students", path: "/super100/manage", permission: "super100.view", section: "SUPER 100", group: "Super 100" },
+
   // ============================================================
   // FINANCE
   // ============================================================
@@ -86,6 +89,7 @@ export const administrationItems = [
   // ============================================================
   // ADMINISTRATIONS / HR / GAMIFICATION
   // ============================================================
+  { label: "Onboarding", path: "/admin/employee-onboarding", permission: "user.manage", section: "HR MANAGEMENT", group: "Employee" },
   { label: "Employee", path: "/admin/employees", permission: "hr.employee.view", section: "HR MANAGEMENT", group: "Employee" },
   { label: "Attendance Management", path: "/admin/attendance", permission: "attendance.manage", section: "HR MANAGEMENT", group: "Attendance Management" },
   { label: "Bulk Attendance", path: "/admin/attendance/bulk", permission: "attendance.bulk.manage", section: "HR MANAGEMENT", group: "Attendance Management" },
@@ -109,6 +113,7 @@ export const administrationItems = [
   // ============================================================
   { label: "Calling Types", path: "/calling/types", permission: "calling-type.manage", section: "CALLING MANAGEMENT", group: "Calling Administration", roles: ["admin"] },
   { label: "Calling Details", path: "/calling/details", permission: "calling-detail.manage", section: "CALLING MANAGEMENT", group: "Calling Administration", roles: ["admin", "cm"] },
+  { label: "Calling Dashboard", path: "/calling/dashboard", permission: "calling.dashboard.view", section: "CALLING MANAGEMENT", group: "Calling Management", roles: ["admin", "cm"] },
   { label: "Call History", path: "/calling/history", permission: "calling.history.view", section: "CALLING MANAGEMENT", group: "Calling Administration", roles: ["admin", "cm"] },
   { label: "Calls", path: "/calling/calls", permission: "calling.view", section: "CALLING MANAGEMENT", group: "Calling Management", roles: ["admin", "cm", "cc", "aci"] },
   { label: "Absentee Calling", path: "/calling/absentee-calling", permission: "calling.absentee.view", section: "CALLING MANAGEMENT", group: "Calling Management", roles: ["admin", "cm", "cc", "aci"] },
