@@ -46,6 +46,10 @@ export default function Super100Students({initialTab="manage"}) {
   const [selectionSearch,setSelectionSearch]=useState("");
   const [selectionPage,setSelectionPage]=useState(1);
   const [selectionPagination,setSelectionPagination]=useState({total:0,totalPages:1});
+  const [selectionSummary,setSelectionSummary]=useState({total:0,collegeTypes:[]});
+  const [selectionAction,setSelectionAction]=useState("");
+  const [selectionReloadToken,setSelectionReloadToken]=useState(0);
+  const [selectionExporting,setSelectionExporting]=useState(false);
   const [selectionDraft,setSelectionDraft]=useState(null);
   const [selectionNew,setSelectionNew]=useState(false);
 
@@ -64,13 +68,14 @@ export default function Super100Students({initialTab="manage"}) {
       setSelectionRows(list.data.data||[]);
       setSelectionCollegeTypes(list.data.collegeTypes||[]);
       setSelectionPagination(list.data.pagination||{total:0,totalPages:1});
+      setSelectionSummary(list.data.summary||{total:list.data.pagination?.total||0,collegeTypes:[]});
       setSelectionDistricts(districts.data.data||[]);
       const districtRows=masterDistricts?.data?.districts||masterDistricts?.data||[];
       setSelectionFormDistricts(districtRows.map(d=>typeof d==="string"?d:(d.districtName||d.name||d.title)).filter(Boolean));
     }catch(e){setMessage(e.response?.data?.message||"Unable to load HS100 Selection");}
-    finally{setLoading(false);}
+    finally{setLoading(false);setSelectionAction("");}
   };
-  useEffect(()=>{if(tab==="selection")loadSelection();},[tab,selectionPage,selectionDistrict,selectionCollegeType,selectionSearch]);
+  useEffect(()=>{if(tab==="selection")loadSelection();},[tab,selectionPage,selectionDistrict,selectionCollegeType,selectionSearch,selectionBatch,selectionAdmissionYear,selectionReloadToken]);
   const setValue=(key,value)=>setForm(old=>({...old,[key]:value}));
   const saveSelection=async(row)=>{
     setBusy(true);setMessage("");
@@ -86,9 +91,9 @@ export default function Super100Students({initialTab="manage"}) {
     finally{setBusy(false);}
   };
   const startSelectionEdit=(row)=>setSelectionDraft({...row});
-  const applySelectionFilters=()=>{setSelectionPage(1);setSelectionSearch(selectionFilterDraft.search);setSelectionDistrict(selectionFilterDraft.district);setSelectionCollegeType(selectionFilterDraft.collegeType);setSelectionBatch(selectionFilterDraft.batch);setSelectionAdmissionYear(selectionFilterDraft.admissionYear);};
-  const clearSelectionFilters=()=>{const empty={search:"",district:"",collegeType:"",batch:"",admissionYear:""};setSelectionFilterDraft(empty);setSelectionPage(1);setSelectionSearch("");setSelectionDistrict("");setSelectionCollegeType("");setSelectionBatch("");setSelectionAdmissionYear("");};
-  const exportSelectionReport=async()=>{try{const response=await apiClient.get("/student-management/super100/hs100-selection/export",{params:{district:selectionDistrict,batch:selectionBatch,admissionYear:selectionAdmissionYear,collegeType:selectionCollegeType,search:selectionSearch},responseType:"blob"});downloadBlob(response.data,"hs100-selection-report.xlsx");}catch(e){setMessage(e.response?.data?.message||"HS100 report export failed.");}};
+  const applySelectionFilters=()=>{setSelectionAction("search");setSelectionReloadToken(v=>v+1);setSelectionPage(1);setSelectionSearch(selectionFilterDraft.search);setSelectionDistrict(selectionFilterDraft.district);setSelectionCollegeType(selectionFilterDraft.collegeType);setSelectionBatch(selectionFilterDraft.batch);setSelectionAdmissionYear(selectionFilterDraft.admissionYear);};
+  const clearSelectionFilters=()=>{setSelectionAction("clear");setSelectionReloadToken(v=>v+1);const empty={search:"",district:"",collegeType:"",batch:"",admissionYear:""};setSelectionFilterDraft(empty);setSelectionPage(1);setSelectionSearch("");setSelectionDistrict("");setSelectionCollegeType("");setSelectionBatch("");setSelectionAdmissionYear("");};
+  const exportSelectionReport=async()=>{setSelectionExporting(true);try{const response=await apiClient.get("/student-management/super100/hs100-selection/export",{params:{district:selectionDistrict,batch:selectionBatch,admissionYear:selectionAdmissionYear,collegeType:selectionCollegeType,search:selectionSearch},responseType:"blob"});downloadBlob(response.data,"hs100-selection-report.xlsx");}catch(e){setMessage(e.response?.data?.message||"HS100 report export failed.");}finally{setSelectionExporting(false);}};
   const selectionBlank=()=>blank();
   const submit=async(e)=>{e.preventDefault();setBusy(true);setMessage("");try{if(editing){await apiClient.patch(`/student-management/super100/${editing}`,form);setMessage("Student record updated.");setEditing(null);}else{await apiClient.post("/student-management/super100",form);setMessage("Student added successfully.");setForm(blank());}}catch(err){setMessage(err.response?.data?.message||"Unable to save student");}finally{setBusy(false);}};
   const startEdit=(row)=>{window.location.href="/super100/add?edit="+row._id;};
@@ -119,6 +124,10 @@ export default function Super100Students({initialTab="manage"}) {
       </div>
     </div>}
     {tab==="selection"&&<div className="space-y-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="rounded-xl border bg-white p-4 shadow-sm"><p className="text-sm font-medium text-slate-500">Total Students</p><p className="mt-1 text-2xl font-bold text-slate-900">{selectionSummary.total||0}</p></div>
+        {(selectionSummary.collegeTypes||[]).map(item=><div key={item.collegeType} className="rounded-xl border bg-white p-4 shadow-sm"><p className="text-sm font-medium text-slate-500">{item.collegeType}</p><p className="mt-1 text-2xl font-bold text-slate-900">{item.count}</p></div>)}
+      </div>
       <div className="rounded-xl border bg-white p-4 space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <input className={inputClass} value={selectionFilterDraft.search} onChange={e=>setSelectionFilterDraft(o=>({...o,search:e.target.value}))} placeholder="Search student, SRN, college..."/>
@@ -128,9 +137,9 @@ export default function Super100Students({initialTab="manage"}) {
           <select className={inputClass} value={selectionFilterDraft.admissionYear} onChange={e=>setSelectionFilterDraft(o=>({...o,admissionYear:e.target.value}))}><option value="">All Admission Years</option>{admissionYearOptions.map(v=><option key={v}>{v}</option>)}</select>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={applySelectionFilters} className={`${buttonClass} bg-blue-600 text-white`}>Search</button>
-          <button type="button" onClick={clearSelectionFilters} className={`${buttonClass} bg-slate-100 text-slate-700`}>Clear Filters</button>
-          <button type="button" onClick={exportSelectionReport} className={`${buttonClass} bg-emerald-600 text-white`}>Export Report</button>
+          <button type="button" disabled={loading} onClick={applySelectionFilters} className={`${buttonClass} bg-blue-600 text-white disabled:opacity-60`}>{selectionAction==="search"||loading&&selectionAction==="search"?"Searching...":"Search"}</button>
+          <button type="button" disabled={loading} onClick={clearSelectionFilters} className={`${buttonClass} bg-slate-100 text-slate-700 disabled:opacity-60`}>{selectionAction==="clear"?"Clearing...":"Clear Filters"}</button>
+          <button type="button" disabled={selectionExporting} onClick={exportSelectionReport} className={`${buttonClass} bg-emerald-600 text-white disabled:opacity-60`}>{selectionExporting?"Exporting...":"Export Report"}</button>
           {can("super100.selection.create")&&<button className={`${buttonClass} bg-indigo-600 text-white`} onClick={()=>{setSelectionDraft(selectionBlank());setSelectionNew(true);setSelectionPhoto(null);setSelectionPhotoPreview("");}}>Add Student</button>}
         </div>
       </div>
@@ -140,7 +149,7 @@ export default function Super100Students({initialTab="manage"}) {
           <div className="sm:col-span-2 lg:col-span-3 rounded-lg border border-dashed border-slate-400 p-3 space-y-2"><label className="block text-sm font-semibold">Student Photo (max 5 MB)</label><input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="text-sm" onChange={e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>=5*1024*1024){setMessage("Photo must be below 5 MB.");e.target.value="";return;}setSelectionPhoto(file);setSelectionPhotoPreview(URL.createObjectURL(file));}}/>{selectionPhotoPreview&&<div className="flex items-center gap-3"><img src={selectionPhotoPreview} alt="Student photo preview" className="h-24 w-24 rounded-lg border object-cover"/><button type="button" onClick={()=>{setSelectionPhoto(null);setSelectionPhotoPreview("");}} className="text-sm font-semibold text-red-700">Remove Photo</button></div>}</div>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!selectionDraft.placementDone} onChange={e=>setSelectionDraft(o=>({...o,placementDone:e.target.checked}))}/>Placement Done</label>
         </div>
-        <div className="flex gap-2"><button disabled={busy} onClick={()=>saveSelection(selectionDraft)} className={`${buttonClass} bg-blue-600 text-white`}>Save Student</button><button onClick={()=>{setSelectionNew(false);setSelectionDraft(null);}} className={`${buttonClass} bg-slate-100`}>Cancel</button></div>
+        <div className="flex gap-2"><button type="button" disabled={busy} onClick={()=>saveSelection(selectionDraft)} className={`${buttonClass} bg-blue-600 text-white disabled:opacity-60`}>{busy?"Saving Student...":"Save Student"}</button><button type="button" onClick={()=>{setSelectionNew(false);setSelectionDraft(null);}} className={`${buttonClass} bg-slate-100`}>Cancel</button></div>
       </div>}
       {loading?<div className="p-8 text-center">Loading students...</div>:selectionRows.length===0?<div className="rounded-xl border-2 border-slate-700 bg-white p-8 text-center text-slate-500">No students found in your accessible districts.</div>:
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">{selectionRows.map(row=>{
