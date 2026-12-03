@@ -10,7 +10,7 @@ const types = [
   { value: "mostly-absent", label: "Mostly Absent Students Detail" },
   { value: "attendance-details", label: "Student Attendance Details" },
 ];
-const defaults = ["srn", "rollNumber", "name", "fatherName", "motherName", "parentContact", "gender", "class", "board", "status", "program", "batch", "district", "block", "center"];
+const defaults = ["srn", "rollNumber", "name", "fatherName", "motherName", "parentContact", "gender", "class", "board", "status", "enrollmentDate", "program", "batch", "district", "block", "center"];
 
 export default function DownloadStudentsDashboard() {
   const { options } = useDashboardOptions();

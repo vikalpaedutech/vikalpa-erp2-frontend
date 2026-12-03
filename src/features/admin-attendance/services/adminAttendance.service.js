@@ -218,3 +218,12 @@ export const removeAdminMarkedLeaveAttendance = async (attendanceId) => {
   );
   return response.data;
 };
+
+export const getUserAttendanceAccessConfig = (params = {}) =>
+  apiClient.get("/user-management/user-attendance/access-management/config", { params });
+
+export const saveUserAttendanceAccessConfig = (payload) =>
+  apiClient.put("/user-management/user-attendance/access-management/config", payload);
+
+export const getMyAllowedAttendanceDesignations = (accessType) =>
+  apiClient.get("/user-management/user-attendance/access-management/allowed-designations", { params: { accessType } });

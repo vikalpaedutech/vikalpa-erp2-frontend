@@ -104,6 +104,7 @@ import Employees from "../features/hrms/pages/Employees";
 import EmployeeProfile from "../features/hrms/pages/EmployeeProfile";
 import BulkAttendance from "../features/admin-attendance/pages/BulkAttendance";
 import AccessBasedAttendance from "../features/admin-attendance/pages/AccessBasedAttendance";
+import UserAttendanceAccessManagement from "../features/admin-attendance/pages/UserAttendanceAccessManagement";
 import BiometricAttendance from "../features/biometric-attendance/pages/BiometricAttendance";
 import BiometricUsers from "../features/biometric-attendance/pages/BiometricUsers";
 import GamificationDashboard from "../features/gamification/pages/GamificationDashboard";
@@ -125,6 +126,10 @@ import StudentResourceManagement from "../features/student-resources/StudentReso
 import HRMSWorkspace from "../features/hrms/HRMSWorkspace";
 import Super100Students from "../features/super100/pages/Super100Students";
 import HS100SelectionEdit from "../features/super100/pages/HS100SelectionEdit";
+import InventoryManagementPage from "../features/inventory/pages/InventoryManagementPage";
+import InventoryAssignmentPage from "../features/inventory/pages/InventoryAssignmentPage";
+import InventoryAssignmentAssetsPage from "../features/inventory/pages/InventoryAssignmentAssetsPage";
+
 
 function AppRoutes() {
 
@@ -673,6 +678,18 @@ function AppRoutes() {
   path="/admin/attendance/access-based"
   element={<AccessBasedAttendance />}
 />
+<Route
+  path="/admin/user-attendance-access"
+  element={<PermissionGate permission="attendance.manage"><UserAttendanceAccessManagement /></PermissionGate>}
+/>
+<Route path="/admin/inventory/categories" element={<InventoryManagementPage kind="categories" />} />
+<Route path="/admin/inventory/items" element={<InventoryManagementPage kind="items" />} />
+<Route path="/admin/inventory/specification-templates" element={<InventoryManagementPage kind="templates" />} />
+<Route path="/admin/inventory/purchase-batches" element={<InventoryManagementPage kind="batches" />} />
+<Route path="/admin/inventory/assets" element={<InventoryManagementPage kind="assets" />} />
+<Route path="/admin/inventory/assignments" element={<InventoryAssignmentPage view="assignments" />} />
+<Route path="/admin/inventory/assignments/new" element={<InventoryAssignmentAssetsPage />} />
+<Route path="/admin/inventory/transactions" element={<InventoryAssignmentPage view="transactions" />} />
             <Route
               path="/admin/gamification"
               element={<GamificationDashboard />}

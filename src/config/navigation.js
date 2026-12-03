@@ -79,6 +79,14 @@ export const administrationItems = [
   { label: "Designation", path: "/admin/designations", permission: "designation.manage", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
   { label: "Biometric Attendance", path: "/admin/biometric/attendance", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
   { label: "Biometric User", path: "/admin/biometric/users", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
+  { label: "User Attendance Access Management", path: "/admin/user-attendance-access", permission: "attendance.manage", section: "ADMINISTRATIONS", group: "Program, Batch, Region Admin", roles: ["admin"] },
+  { label: "Inventory Categories", path: "/admin/inventory/categories", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Inventory Items", path: "/admin/inventory/items", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Inventory Specification Templates", path: "/admin/inventory/specification-templates", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Inventory Purchase Batches", path: "/admin/inventory/purchase-batches", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Asset Register", path: "/admin/inventory/assets", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Asset Assignment", path: "/admin/inventory/assignments", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
+  { label: "Inventory Movement History", path: "/admin/inventory/transactions", section: "ADMINISTRATIONS", group: "Region Inventory Management", roles: ["admin"] },
 
   { label: "Add Students", path: "/super100/add", permission: "super100.create", section: "SUPER 100", group: "Super 100" },
   { label: "Manage Students", path: "/super100/manage", permission: "super100.view", section: "SUPER 100", group: "Super 100" },
@@ -136,6 +144,7 @@ export const SIDEBAR_SECTIONS = [
   "Region Management",
   "Finance",
   "HR Management",
+  "ADMINISTRATIONS",
   "Gamification Administrations",
   "Calling Management",
 ];

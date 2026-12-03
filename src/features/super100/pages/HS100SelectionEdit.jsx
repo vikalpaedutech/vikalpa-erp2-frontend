@@ -7,7 +7,7 @@ const fields = [
   ["unqId","Unique ID"],["srn","SRN"],["rollnumber","Roll Number"],["batch","Batch"],["student","Student Name"],["father","Father Name"],["districtName","District"],["blockName","Block"],["village","Village"],["category","Category"],["gender","Gender"],["parentProfession","Parent Profession"],["parentIncome","Parent Income"],["placementDetails","Placement Details"],["admissionYear","Admission Year"],["packagesInLpa","Package (LPA)"],["collegeType","College Type"],["collegeStatus","College Status"],["course","Course"],["collegeName","College Name"],["branch","Branch"],["schoolName10th","10th School Name"],["fatherContact","Father Contact"],["personalContact","Personal Contact"],["whatsapp","WhatsApp"],["alterNateContact","Alternate Contact"]
 ];
 const input="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none";
-const batchOptions=["2018-20","2021-23","2022-24","2023-25","2024-26","2025-27","2026-28"];
+const batchOptions=["2018-20","2019-21","2020-22","2021-23","2022-24","2023-25","2024-26","2025-27","2026-28"];
 const admissionYearOptions=Array.from({length:10},(_,i)=>String(2018+i));
 const collegeTypeOptions=["NIT","IIIT","AIIMS","Other Courses (GMC)","MBBS GMC","IIT","GFIT","Other"];
 const btn="rounded-lg px-4 py-2 text-sm font-semibold";

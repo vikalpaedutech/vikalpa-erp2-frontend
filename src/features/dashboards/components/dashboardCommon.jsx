@@ -108,7 +108,7 @@ export function RegionFilters({ filters, setFilters, options, onApply, notMarked
     <Select label="District" value={filters.districtId} onChange={(v) => setFilters((x) => ({ ...x, districtId: v, blockId: "", centerId: "" }))} options={options.districts} labelKey="districtName" placeholder="All districts" />
     <Select label="Block" value={filters.blockId} onChange={(v) => setFilters((x) => ({ ...x, blockId: v, centerId: "" }))} options={blocks} labelKey="blockName" placeholder="All blocks" />
     <Select label="Center" value={filters.centerId} onChange={(v) => setFilters((x) => ({ ...x, centerId: v }))} options={centers} labelKey="centerName" placeholder="All centers" />
-    {notMarkedLabel ? <label className="flex items-end gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700"><input type="checkbox" checked={!!filters.notMarked} onChange={(e) => setFilters((x) => ({ ...x, notMarked: e.target.checked }))} className="mb-0.5 h-4 w-4 accent-indigo-600" />{notMarkedLabel}</label> : null}
+    {notMarkedLabel ? <label className="flex items-end gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700"><input type="checkbox" checked={!!(notMarkedLabel === "Not Uploaded" ? filters.notUploaded : filters.notMarked)} onChange={(e) => setFilters((x) => notMarkedLabel === "Not Uploaded" ? ({ ...x, notUploaded: e.target.checked }) : ({ ...x, notMarked: e.target.checked }))} className="mb-0.5 h-4 w-4 accent-indigo-600" />{notMarkedLabel}</label> : null}
     {onApply ? <button onClick={onApply} className="self-end rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-black text-white hover:bg-indigo-700">Apply Filters</button> : null}
   </div>;
 }

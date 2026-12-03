@@ -121,7 +121,9 @@ const getDesignationName = (designation) => {
 
 const getUserDistrict = (user) => {
   const district =
-    user?.regionAccess?.district;
+    user?.regionAccess?.district ||
+    user?.regionAccess?.block?.districtId ||
+    user?.regionAccess?.center?.districtId;
 
   if (!district) {
     return null;

@@ -34,6 +34,7 @@ export const exportCallingStudentData = (params) => download("/dashboard-managem
 
 export const getCenterAttendanceUploadDashboard = (params) => get("/dashboard-management/center-attendance-upload", params);
 export const exportCenterAttendanceUploadDashboard = (params) => download("/dashboard-management/center-attendance-upload/export", params, `center-attendance-upload-dashboard-${Date.now()}.xlsx`);
+export const getCenterAttendanceUploadFileUrl = (attendanceId) => get(`/student-management/center-wise-attendance/${attendanceId}/file`);
 
 export const getDownloadStudentsOptions = () => get("/dashboard-management/download-students/options");
 export const downloadStudentsDashboard = (params) => download("/dashboard-management/download-students/export", params, `students-${params.type || "details"}-${Date.now()}.xlsx`);

@@ -43,8 +43,6 @@ export default function StudentAttendanceDashboard() {
         </div>
       </section>
       <DashboardTable title="District / Block / Center" rows={data.table} columns={[{ key: "district", label: "District" }, { key: "block", label: "Block" }, { key: "center", label: "Center" }, { key: "totalStudent", label: "Total Student" }, { key: "totalPresent", label: "Total Present" }, { key: "totalAbsent", label: "Total Absent" }, { key: "notMarked", label: "Not Marked", render: (r) => r.notMarked ? <span className="rounded-full bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">Yes</span> : "No" }]} />
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="font-black text-slate-900">Daily Attendance Trend</h2><div className="mt-4 space-y-3">{(data.trend || []).map((r) => <div key={r.date} className="grid grid-cols-[90px_1fr_70px] items-center gap-3 text-xs"><span className="text-slate-500">{r.date}</span><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: `${r.attendanceRate}%` }} /></div><span className="text-right font-bold">{r.attendanceRate}%</span></div>)}</div></section>
-      <div className="grid gap-6 xl:grid-cols-3">{[["District-wise", data.district], ["Block-wise", data.block], ["Center-wise", data.center]].map(([title, rows]) => <DashboardTable key={title} title={title} rows={rows || []} columns={[{ key: "label", label: title.replace("-wise", "") }, { key: "total", label: "Records" }, { key: "present", label: "Present" }, { key: "absent", label: "Absent" }, { key: "attendanceRate", label: "Rate", render: (r) => `${r.attendanceRate}%` }]} compact />)}</div>
     </> : null}
   </div>;
 }

@@ -18,6 +18,7 @@ import {
   getUserRoles,
   getUserDesignations,
   getUserRegionAccess,
+  getMyAllowedAttendanceDesignations,
   getAttendance,
   getAttendanceHolidayOverlay,
   getAttendanceLeaveOptions,
@@ -428,6 +429,8 @@ function AttendanceManagement() {
   const [userRegionAccess, setUserRegionAccess] =
     useState([]);
 
+  const [allowedDesignationAccess, setAllowedDesignationAccess] = useState({ configured: false, allowedDesignationIds: [] });
+
   const [attendance, setAttendance] =
     useState([]);
 
@@ -606,6 +609,7 @@ function AttendanceManagement() {
             userRolesResponse,
             userDesignationsResponse,
             userRegionAccessResponse,
+            allowedDesignationResponse,
           ] = await Promise.all([
 
             getActiveUsers(),
@@ -621,6 +625,8 @@ function AttendanceManagement() {
             getUserDesignations(),
 
             getUserRegionAccess(),
+
+            getMyAllowedAttendanceDesignations("Attendance Management"),
 
           ]);
 
@@ -721,6 +727,9 @@ function AttendanceManagement() {
                 "regionAccess",
               ]
             )
+          );
+          setAllowedDesignationAccess(
+            allowedDesignationResponse?.data?.data || { configured: false, allowedDesignationIds: [] }
           );
 
         } catch (err) {
@@ -1072,6 +1081,18 @@ function AttendanceManagement() {
     ]);
 
 
+  const availableRoles = useMemo(() => {
+    const visibleUsers = users.filter((user) => {
+      if (!allowedDesignationAccess.configured) return true;
+      const meta = userMeta.get(String(user._id));
+      const allowed = new Set((allowedDesignationAccess.allowedDesignationIds || []).map(String));
+      return meta?.designations?.some((designation) => allowed.has(getId(designation)));
+    });
+    const roleMap = new Map();
+    visibleUsers.forEach((user) => (userMeta.get(String(user._id))?.roles || []).forEach((role) => roleMap.set(getId(role), role)));
+    return [...roleMap.values()].sort((a, b) => getRoleName(a).localeCompare(getRoleName(b)));
+  }, [users, userMeta, allowedDesignationAccess]);
+
   // ==========================================================
   // FILTERED USERS
   // ==========================================================
@@ -1089,6 +1110,10 @@ function AttendanceManagement() {
               )
             );
 
+          if (allowedDesignationAccess.configured) {
+            const allowed = new Set((allowedDesignationAccess.allowedDesignationIds || []).map(String));
+            if (!meta?.designations?.some((designation) => allowed.has(getId(designation)))) return false;
+          }
 
           // --------------------------------------------------
           // ROLE
@@ -1122,6 +1147,7 @@ function AttendanceManagement() {
       selectedRole,
       selectedDepartment,
       selectedDistrict,
+      allowedDesignationAccess,
     ]);
 
 
@@ -2540,7 +2566,7 @@ function AttendanceManagement() {
 
 
             {[
-              { label: "Role", value: selectedRole, onChange: (items) => setSelectedRole((items || []).map((item) => item.value)), options: roles.map((item) => ({ value: getId(item), label: getRoleName(item) })), placeholder: "All Roles" },
+              { label: "Role", value: selectedRole, onChange: (items) => setSelectedRole((items || []).map((item) => item.value)), options: availableRoles.map((item) => ({ value: getId(item), label: getRoleName(item) })), placeholder: "All Roles" },
               { label: "Department", value: selectedDepartment, onChange: (items) => setSelectedDepartment((items || []).map((item) => item.value)), options: departments.map((item) => ({ value: getId(item), label: getDepartmentName(item) })), placeholder: "All Departments" },
               { label: "District", value: selectedDistrict, onChange: (items) => setSelectedDistrict((items || []).map((item) => item.value)), options: districts.map((item) => ({ value: item.id, label: item.name })), placeholder: "All Districts" },
               { label: "Attendance Type", value: attendanceType, onChange: (items) => setAttendanceType((items || []).map((item) => item.value)), options: ATTENDANCE_TYPES.map((item) => ({ value: item, label: item })), placeholder: "All Types" },

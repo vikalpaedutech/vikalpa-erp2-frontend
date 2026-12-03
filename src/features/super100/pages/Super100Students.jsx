@@ -9,7 +9,7 @@ const fields = [
 ];
 const blank = () => Object.fromEntries(fields.map(([key])=>[key,""]).concat([["placementDone",false]]));
 const selectionAddFields = fields.filter(([key]) => key !== "unqId");
-const batchOptions=["2018-20","2021-23","2022-24","2023-25","2024-26","2025-27","2026-28"];
+const batchOptions=["2018-20","2019-21","2020-22","2021-23","2022-24","2023-25","2024-26","2025-27","2026-28"];
 const admissionYearOptions=Array.from({length:10},(_,i)=>String(2018+i));
 const collegeTypeOptions=["NIT","IIIT","AIIMS","Other Courses (GMC)","MBBS GMC","IIT","GFIT","Other"];
 const inputClass="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-500";
